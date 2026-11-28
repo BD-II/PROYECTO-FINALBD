@@ -1,0 +1,10 @@
+[{
+  "_id": {
+    "$oid": "6b0b5bbfb7a2bfcb27094ec9"
+  },
+  "id_empleado": "E001",
+  "foto_url": null,
+  "biografia": "",
+  "descripcion": "",
+  "fecha_actualizacion": null
+}]

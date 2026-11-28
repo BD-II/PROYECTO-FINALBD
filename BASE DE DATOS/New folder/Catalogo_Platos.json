@@ -1,0 +1,1136 @@
+[{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db28"
+  },
+  "id_plato": "P001",
+  "nombre": "Papa a la Huancaina",
+  "categoria": "Entrada",
+  "descripcion": "Papas acompañadas de salsa huancaína.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P001/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Papa a la huancaína"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada",
+    "papa",
+    "tradicional"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 12
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db29"
+  },
+  "id_plato": "P002",
+  "nombre": "Causa Limeña",
+  "categoria": "Entrada",
+  "descripcion": "Entrada peruana preparada con papa amarilla.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P002/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Causa limeña"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada",
+    "papa",
+    "peruano"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 14
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db2a"
+  },
+  "id_plato": "P017",
+  "nombre": "Pollo a la Brasa",
+  "categoria": "Fondo",
+  "descripcion": "Pollo a la brasa acompañado de papas fritas y ensalada fresca, preparado con una cocción tradicional.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P017/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo a la brasa"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "pollo",
+    "brasa",
+    "familiar"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T17:30:54.460Z"
+  },
+  "precio": 26
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db2b"
+  },
+  "id_plato": "P018",
+  "nombre": "Pollo Broaster",
+  "categoria": "Fondo",
+  "descripcion": "Pollo broaster de textura crujiente.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P018/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo broaster"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "pollo",
+    "broaster",
+    "crujiente"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 25
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db2c"
+  },
+  "id_plato": "P026",
+  "nombre": "Pollo a la Leña",
+  "categoria": "Fondo",
+  "descripcion": "Pollo preparado mediante cocción a la leña.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P026/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo a la leña"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "pollo",
+    "leña",
+    "tradicional"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 18
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db2d"
+  },
+  "id_plato": "P032",
+  "nombre": "Picarones",
+  "categoria": "Postre",
+  "descripcion": "Postre tradicional peruano acompañado de miel.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P032/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Picarones con miel"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre",
+    "dulce",
+    "tradicional"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 10
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db2e"
+  },
+  "id_plato": "P033",
+  "nombre": "Torta de Chocolate",
+  "categoria": "Postre",
+  "descripcion": "Porción de torta de chocolate.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P033/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Torta de chocolate"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre",
+    "chocolate",
+    "dulce"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 11
+},
+{
+  "_id": {
+    "$oid": "6aeedef13c24c82906a1db2f"
+  },
+  "id_plato": "P037",
+  "nombre": "Chicha Morada",
+  "categoria": "Bebida",
+  "descripcion": "Bebida tradicional peruana de maíz morado.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P037/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Chicha morada"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "bebida",
+    "tradicional",
+    "refrescante"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-07T08:18:57.382Z"
+  },
+  "precio": 4.5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d89f"
+  },
+  "id_plato": "P003",
+  "nombre": "Ocopa Arequipeña",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Ocopa Arequipeña.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P003/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Ocopa Arequipeña"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.796Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.796Z"
+  },
+  "precio": 13.5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a0"
+  },
+  "id_plato": "P004",
+  "nombre": "Tequeños de Queso",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Tequeños de Queso.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P004/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Tequeños de Queso"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.803Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.803Z"
+  },
+  "precio": 11
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a1"
+  },
+  "id_plato": "P005",
+  "nombre": "Ensalada Cesar",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Ensalada Cesar.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P005/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Ensalada Cesar"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.807Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.807Z"
+  },
+  "precio": 15
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a2"
+  },
+  "id_plato": "P006",
+  "nombre": "Anticuchos",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Anticuchos.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P006/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Anticuchos"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.811Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.811Z"
+  },
+  "precio": 16
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a3"
+  },
+  "id_plato": "P007",
+  "nombre": "Tequeños de Pollo",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Tequeños de Pollo.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P007/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Tequeños de Pollo"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.815Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.815Z"
+  },
+  "precio": 13
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a4"
+  },
+  "id_plato": "P008",
+  "nombre": "Tamal Criollo",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Tamal Criollo.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P008/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Tamal Criollo"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.818Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.818Z"
+  },
+  "precio": 10
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a5"
+  },
+  "id_plato": "P009",
+  "nombre": "Wantan Frito",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Wantan Frito.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P009/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Wantan Frito"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.822Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.822Z"
+  },
+  "precio": 9
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a6"
+  },
+  "id_plato": "P010",
+  "nombre": "Sopa Criolla",
+  "categoria": "Entrada",
+  "descripcion": "Descripcion provisional del plato Sopa Criolla.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P010/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Sopa Criolla"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "entrada"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.825Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.825Z"
+  },
+  "precio": 14.5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a7"
+  },
+  "id_plato": "P011",
+  "nombre": "Lomo Saltado",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Lomo Saltado.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P011/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Lomo Saltado"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.829Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.829Z"
+  },
+  "precio": 25
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a8"
+  },
+  "id_plato": "P012",
+  "nombre": "Arroz Chaufa",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Arroz Chaufa.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P012/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Arroz Chaufa"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.833Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.833Z"
+  },
+  "precio": 20
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8a9"
+  },
+  "id_plato": "P013",
+  "nombre": "Arroz con Pollo Especial",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Arroz con Pollo Especial.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P013/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Arroz con Pollo Especial"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.836Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.836Z"
+  },
+  "precio": 27
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8aa"
+  },
+  "id_plato": "P014",
+  "nombre": "Aji de Gallina",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Aji de Gallina.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P014/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Aji de Gallina"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.839Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.839Z"
+  },
+  "precio": 24
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8ab"
+  },
+  "id_plato": "P015",
+  "nombre": "Pollo Saltado",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Pollo Saltado.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P015/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo Saltado"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.842Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.842Z"
+  },
+  "precio": 25
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8ac"
+  },
+  "id_plato": "P016",
+  "nombre": "Tallarines Verdes",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Tallarines Verdes.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P016/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Tallarines Verdes"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.845Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.845Z"
+  },
+  "precio": 22
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8ad"
+  },
+  "id_plato": "P019",
+  "nombre": "Alitas Broaster",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Alitas Broaster.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P019/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Alitas Broaster"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.848Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.848Z"
+  },
+  "precio": 23
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8ae"
+  },
+  "id_plato": "P020",
+  "nombre": "Tacu Tacu con Lomo",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Tacu Tacu con Lomo.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P020/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Tacu Tacu con Lomo"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.852Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.852Z"
+  },
+  "precio": 31
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8af"
+  },
+  "id_plato": "P021",
+  "nombre": "Carapulcra",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Carapulcra.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P021/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Carapulcra"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.855Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.855Z"
+  },
+  "precio": 23
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b0"
+  },
+  "id_plato": "P022",
+  "nombre": "Arroz con Pollo",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Arroz con Pollo.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P022/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Arroz con Pollo"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.858Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.858Z"
+  },
+  "precio": 24.5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b1"
+  },
+  "id_plato": "P023",
+  "nombre": "Milanesa con Papas",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Milanesa con Papas.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P023/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Milanesa con Papas"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.861Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.861Z"
+  },
+  "precio": 27
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b2"
+  },
+  "id_plato": "P024",
+  "nombre": "Pollo al Horno",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Pollo al Horno.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P024/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo al Horno"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.864Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.864Z"
+  },
+  "precio": 26
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b3"
+  },
+  "id_plato": "P025",
+  "nombre": "Pollo Guisado",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Pollo Guisado.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P025/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo Guisado"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.867Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.867Z"
+  },
+  "precio": 24
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b4"
+  },
+  "id_plato": "P027",
+  "nombre": "Pollo a la Plancha",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Pollo a la Plancha.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P027/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo a la Plancha"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.869Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.869Z"
+  },
+  "precio": 25
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b5"
+  },
+  "id_plato": "P028",
+  "nombre": "Pollo Frito con Arroz",
+  "categoria": "Fondo",
+  "descripcion": "Descripcion provisional del plato Pollo Frito con Arroz.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P028/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Pollo Frito con Arroz"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "fondo"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.872Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.872Z"
+  },
+  "precio": 24
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b6"
+  },
+  "id_plato": "P029",
+  "nombre": "Suspiro a la Limeña",
+  "categoria": "Postre",
+  "descripcion": "Descripcion provisional del plato Suspiro a la Limeña.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P029/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Suspiro a la Limeña"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.875Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.875Z"
+  },
+  "precio": 9.5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b7"
+  },
+  "id_plato": "P030",
+  "nombre": "Arroz con Leche",
+  "categoria": "Postre",
+  "descripcion": "Descripcion provisional del plato Arroz con Leche.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P030/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Arroz con Leche"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.878Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.878Z"
+  },
+  "precio": 7
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b8"
+  },
+  "id_plato": "P031",
+  "nombre": "Mazamorra Morada",
+  "categoria": "Postre",
+  "descripcion": "Descripcion provisional del plato Mazamorra Morada.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P031/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Mazamorra Morada"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.881Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.881Z"
+  },
+  "precio": 7
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8b9"
+  },
+  "id_plato": "P034",
+  "nombre": "Cheesecake de Fresa",
+  "categoria": "Postre",
+  "descripcion": "Descripcion provisional del plato Cheesecake de Fresa.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P034/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Cheesecake de Fresa"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.883Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.883Z"
+  },
+  "precio": 12
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8ba"
+  },
+  "id_plato": "P035",
+  "nombre": "Helado Artesanal",
+  "categoria": "Postre",
+  "descripcion": "Descripcion provisional del plato Helado Artesanal.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P035/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Helado Artesanal"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "postre"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.887Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.887Z"
+  },
+  "precio": 8.5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8bb"
+  },
+  "id_plato": "P036",
+  "nombre": "Inca Kola",
+  "categoria": "Bebida",
+  "descripcion": "Descripcion provisional del plato Inca Kola.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P036/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Inca Kola"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "bebida"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.890Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.890Z"
+  },
+  "precio": 5
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8bc"
+  },
+  "id_plato": "P038",
+  "nombre": "Limonada",
+  "categoria": "Bebida",
+  "descripcion": "Descripcion provisional del plato Limonada.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P038/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Limonada"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "bebida"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.892Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.892Z"
+  },
+  "precio": 6
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8bd"
+  },
+  "id_plato": "P039",
+  "nombre": "Maracuya Frozen",
+  "categoria": "Bebida",
+  "descripcion": "Descripcion provisional del plato Maracuya Frozen.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P039/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Maracuya Frozen"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "bebida"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.895Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.895Z"
+  },
+  "precio": 8
+},
+{
+  "_id": {
+    "$oid": "6af0d28cd9ba984ff487d8be"
+  },
+  "id_plato": "P040",
+  "nombre": "Cafe Americano",
+  "categoria": "Bebida",
+  "descripcion": "Descripcion provisional del plato Cafe Americano.",
+  "imagenes": [
+    {
+      "ruta": "imagenes/platos/P040/principal.jpg",
+      "tipo": "principal",
+      "texto_alternativo": "Cafe Americano"
+    }
+  ],
+  "presentaciones": [],
+  "etiquetas": [
+    "bebida"
+  ],
+  "estado": "borrador",
+  "fecha_creacion": {
+    "$date": "2026-11-08T19:50:36.899Z"
+  },
+  "fecha_actualizacion": {
+    "$date": "2026-11-08T19:50:36.899Z"
+  },
+  "precio": 5.5
+}]
