@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pollería · Panel de gerentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gerentes.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="gerentes.html">pollería.</a>
+    <div class="topbar-right">
+      <nav class="nav">
+        <a class="active" href="gerentes.html">Equipo</a>
+        <a href="#">Pedidos</a>
+      </nav>
+      <label class="manager-switch">
+        <span class="sr-only">Gerente en sesión</span>
+        <span class="avatar avatar-sm" id="managerAvatar" aria-hidden="true">·</span>
+        <select id="managerSelect" aria-label="Cambiar gerente"></select>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content">
+      <h1 id="welcome">Bienvenido.</h1>
+      <p class="lead" id="welcomeSub">Cargando tu equipo…</p>
+
+      <div class="toolbar">
+        <div class="chips" id="filters" role="tablist" aria-label="Filtrar por cargo"></div>
+        <label class="search">
+          <span class="sr-only">Buscar empleado</span>
+          <input id="search" type="search" placeholder="Buscar por nombre o cargo…" autocomplete="off">
+        </label>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel" aria-label="Resumen del equipo">
+      <h2>Tu equipo</h2>
+
+      <div class="divider"></div>
+
+      <h3 class="panel-sub">Por cargo</h3>
+      <ul class="area-list" id="cargoList"></ul>
+
+      <div class="total-row">
+        <span>Empleados</span>
+        <strong id="totalCount">0</strong>
+      </div>
+
+      <button class="btn-primary" id="addBtn" type="button">Agregar empleado</button>
+    </aside>
+  </main>
+
+  <!-- Ventana flotante -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+      <button class="modal-x" type="button" data-close aria-label="Cerrar">×</button>
+
+      <div class="modal-head">
+        <span class="avatar avatar-lg" id="mAvatar" aria-hidden="true"></span>
+        <div>
+          <h2 id="mName"></h2>
+          <p class="modal-role" id="mRole"></p>
+        </div>
+      </div>
+
+      <dl class="info" id="mInfo"></dl>
+
+      <div class="modal-foot">
+        <button class="btn-ghost" type="button" data-close>Cerrar</button>
+        <button class="btn-primary btn-sm" type="button" id="editBtn">Editar ficha</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="api.js"></script>
+  <script src="gerentes.js"></script>
+</body>
+</html>
