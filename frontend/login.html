@@ -80,8 +80,10 @@
                     return;
                 }
 
-                // Abrir Nuevo pedido después de la respuesta exitosa.
-                window.location.replace("index.html");
+                // Abrir el html respectivo al código ingresado
+                const esGerente = datos.rol?.trim().toLowerCase() === "gerente";
+                sessionStorage.setItem("rol", datos.rol ?? "");
+                window.location.replace(esGerente ? "gerencia/gerentes.html" : "index.html");
             } catch (error) {
                 mensaje.textContent = "No se pudo completar el inicio de sesión. Verifica que la API esté en ejecución.";
             } finally {

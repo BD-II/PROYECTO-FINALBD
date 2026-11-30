@@ -4,13 +4,21 @@
 const $ = (s) => document.querySelector(s);
 
 
-const state = { managers: [], manager: null, employees: [], cargo: 'Todos', q: '' };
+const state = { manager: null, employees: [], cargo: 'Todos', q: '' };
 let lastFocus = null;
 
 /* ---------- utilidades ---------- */
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iniciales = (p) => ((p.nombres?.[0] || '') + (p.apellidos?.[0] || '')).toUpperCase();
+function avatarHTML(empleado) {
+  const ruta = empleado.foto_url ?? '';
+  const esFotoLocal = /^\.\.\/img\/empleados\/[A-Za-z0-9_-]+\.png$/.test(ruta);
+
+  return esFotoLocal
+    ? `<img class="avatar-foto" src="${esc(ruta)}" alt="">`
+    : esc(iniciales(empleado));
+}
 const nombreCorto = (e) => e.nombres + ' ' + e.apellidos.split(' ')[0];
 const dato = (v) => (v == null || v === '' ? '—' : v);
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -29,15 +37,6 @@ function toast(msg) {
 }
 
 /* ---------- gerente en sesión ---------- */
-function setManager(id) {
-  state.manager = state.managers.find((m) => String(m.id) === String(id)) || state.managers[0];
-  try { localStorage.setItem('gerenteId', state.manager.id); } catch (_) {}
-  const g = state.manager;
-  $('#managerSelect').value = g.id;
-  $('#managerAvatar').textContent = iniciales(g);
-  $('#welcome').innerHTML = esc(saludo()) + ', <em>' + esc(g.nombres) + '</em>.';
-  renderSub();
-}
 
 function renderSub() {
   const g = state.manager;
@@ -48,8 +47,27 @@ function renderSub() {
     : g.cargo + ' · Cargando tu equipo…';
 }
 
+function grupoCargo(cargo) {
+  switch (norm(String(cargo ?? '').trim())) {
+    case 'administrador':
+    case 'administradora':
+      return 'Administración';
+    case 'mesero':
+    case 'mesera':
+      return 'Servicio de mesa';
+    case 'cajero':
+    case 'cajera':
+      return 'Caja';
+    case 'atencion':
+    case 'atencion al cliente':
+      return 'Atención al cliente';
+    default:
+      return cargo || 'Sin cargo';
+  }
+}
+
 /* ---------- filtros (por cargo, sacados de los datos) ---------- */
-const cargos = () => [...new Set(state.employees.map((e) => e.cargo).filter(Boolean))].sort();
+const cargos = () => [...new Set(state.employees.map((e) => grupoCargo(e.cargo)).filter(Boolean))].sort();
 
 function renderFilters() {
   $('#filters').innerHTML = ['Todos', ...cargos()]
@@ -61,7 +79,7 @@ function renderFilters() {
 function visibles() {
   const q = norm(state.q.trim());
   return state.employees.filter((e) => {
-    if (state.cargo !== 'Todos' && e.cargo !== state.cargo) return false;
+    if (state.cargo !== 'Todos' && grupoCargo(e.cargo) !== state.cargo) return false;
     if (!q) return true;
     return norm([e.nombres, e.apellidos, e.cargo, e.id, e.telefono].join(' ')).includes(q);
   });
@@ -71,15 +89,15 @@ function visibles() {
 function cardHTML(e, i) {
   return (
     '<button class="card" type="button" data-id="' + esc(e.id) + '" style="animation-delay:' + Math.min(i, 8) * 40 + 'ms">' +
-      '<span class="avatar" aria-hidden="true">' + esc(iniciales(e)) + '</span>' +
-      '<span class="card-body">' +
-        '<span class="card-name" style="display:block">' + esc(e.nombres + ' ' + e.apellidos) + '</span>' +
-        '<span class="card-role" style="display:block">' + esc(e.cargo) + '</span>' +
-        '<span class="card-meta">' +
-          '<span class="card-role">' + esc(dato(e.telefono)) + ' · ' + esc(e.id) + '</span>' +
-          '<span class="card-cta">Ver ficha</span>' +
-        '</span>' +
-      '</span>' +
+    '<span class="avatar" aria-hidden="true">' + avatarHTML(e) + '</span>' +
+    '<span class="card-body">' +
+    '<span class="card-name" style="display:block">' + esc(e.nombres + ' ' + e.apellidos) + '</span>' +
+    '<span class="card-role" style="display:block">' + esc(e.cargo) + '</span>' +
+    '<span class="card-meta">' +
+    '<span class="card-role">' + esc(dato(e.telefono)) + ' · ' + esc(e.id) + '</span>' +
+    '<span class="card-cta">Ver ficha</span>' +
+    '</span>' +
+    '</span>' +
     '</button>'
   );
 }
@@ -100,22 +118,18 @@ function renderSkeleton() {
 function renderPanel() {
   const t = state.employees;
   $('#cargoList').innerHTML = cargos()
-    .map((c) => '<li><span>' + esc(c) + '</span><b>' + t.filter((e) => e.cargo === c).length + '</b></li>')
+    .map((c) => '<li><span>' + esc(c) + '</span><b>' + t.filter((e) => grupoCargo(e.cargo) === c).length + '</b></li>')
     .join('');
   $('#totalCount').textContent = t.length;
 }
 
 /* ---------- ventana flotante ---------- */
-async function abrirModal(id, trigger) {
+function abrirModal(id, trigger) {
   lastFocus = trigger || document.activeElement;
-  let e = state.employees.find((x) => String(x.id) === String(id));
-  try {
-    e = await API.getEmployee(id); // en producción trae la ficha completa
-  } catch (err) {
-    if (!e) return toast('No se pudo cargar al empleado.');
-  }
+  const e = state.employees.find((empleado) => String(empleado.id) === String(id));
+  if (!e) return;
 
-  $('#mAvatar').textContent = iniciales(e);
+  $('#mAvatar').innerHTML = avatarHTML(e);
   $('#mName').textContent = e.nombres + ' ' + e.apellidos;
   $('#mRole').textContent = e.cargo;
 
@@ -125,7 +139,9 @@ async function abrirModal(id, trigger) {
     fila('Cargo', esc(dato(e.cargo))) +
     fila('Nombre', esc(dato(e.nombres))) +
     fila('Apellido', esc(dato(e.apellidos))) +
-    fila('Teléfono', esc(dato(e.telefono)));
+    fila('Teléfono', esc(dato(e.telefono))) +
+    fila('Biografía', esc(dato(e.biografia))) +
+    fila('Funciones', esc(dato(e.descripcion)));
 
   $('#editBtn').dataset.id = e.id;
   const modal = $('#modal');
@@ -144,6 +160,14 @@ function cerrarModal() {
 
 /* ---------- eventos ---------- */
 function bind() {
+  $('#logoutBtn').addEventListener('click', async () => {
+  try {
+    await API.cerrarSesion();
+    window.location.replace('../login.html');
+  } catch (error) {
+    toast(error.message);
+  }
+});
   $('#filters').addEventListener('click', (ev) => {
     const btn = ev.target.closest('.chip');
     if (!btn) return;
@@ -161,8 +185,6 @@ function bind() {
     const card = ev.target.closest('.card');
     if (card) abrirModal(card.dataset.id, card);
   });
-
-  $('#managerSelect').addEventListener('change', (ev) => setManager(ev.target.value));
 
   $('#modal').addEventListener('click', (ev) => {
     if (ev.target.closest('[data-close]')) cerrarModal();
@@ -188,24 +210,35 @@ function bind() {
 async function init() {
   bind();
   renderSkeleton();
-  try {
-    state.managers = await API.getManagers();
-    $('#managerSelect').innerHTML = state.managers
-      .map((m) => '<option value="' + esc(m.id) + '">' + esc(m.nombres + ' ' + m.apellidos.split(' ')[0]) + '</option>')
-      .join('');
-    let guardado = null;
-    try { guardado = localStorage.getItem('gerenteId'); } catch (_) {}
-    setManager(guardado);
 
-    state.employees = await API.getEmployees();
+  try {
+    const { gerente, empleados } = await API.getEquipo();
+
+    state.manager = { ...gerente, cargo: 'Gerencia' };
+    state.employees = empleados;
+
+    $('#managerName').textContent = `${gerente.nombres} ${gerente.apellidos}`;
+    $('#managerAvatar').textContent = iniciales(gerente);
+    $('#welcome').textContent = `${saludo()}, ${gerente.nombres}.`;
+
     renderSub();
     renderFilters();
     renderPanel();
     renderGrid();
-  } catch (err) {
-    console.error(err);
-    $('#grid').innerHTML = '<div class="empty">No pudimos cargar al equipo. Revisa la conexión con el servidor.</div>';
-    $('#welcomeSub').textContent = 'Ocurrió un problema al cargar los datos.';
+  } catch (error) {
+    if (error.estado === 401) {
+      window.location.replace('../login.html');
+      return;
+    }
+
+    $('#grid').textContent = '';
+    if (error.estado === 403) {
+      $('#welcomeSub').textContent = 'Esta sección está reservada a gerencia.';
+      return;
+    }
+
+    console.error(error);
+    $('#welcomeSub').textContent = 'No pudimos cargar el equipo.';
   }
 }
 
