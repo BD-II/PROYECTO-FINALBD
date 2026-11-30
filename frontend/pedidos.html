@@ -16,7 +16,8 @@
       <img class="logo-img" src="img/PolleriaPLogo.jpg" alt="" width="100" height="100">
       <span>Pollería Paredes</span>
     </div>
-    <nav><a href="index.html">Nuevo pedido</a><a class="on" href="pedidos.html">Pedidos</a><button id="cerrar-sesion"
+    <nav><a href="index.html">Nuevo pedido</a><a class="on" href="pedidos.html">Pedidos</a>
+      <a href="gerencia/gerentes.html" id="volver-gerencia" hidden>Volver a gerencia</a><button id="cerrar-sesion"
         class="btn" type="button">Cerrar sesión</button>
       <span id="mensaje-sesion" role="status"></span>
     </nav>
@@ -81,7 +82,9 @@
         detalle.append(panel);
 
         agregarTexto(panel, "h2", `Pedido ${pedido.id}`);
-        agregarTexto(panel, "p", `Cliente ${pedido.idCliente} · Empleado ${pedido.idEmpleado}`);
+        if (pedido.idCliente != null && pedido.idEmpleado != null) {
+          agregarTexto(panel, "p", `Cliente ${pedido.idCliente} · Empleado ${pedido.idEmpleado}`);
+        }
         agregarTexto(panel, "p", `${pedido.tipo} · ${estados[pedido.estado] ?? "Estado desconocido"}`);
         agregarTexto(panel, "p", mostrarFecha(pedido.fecha));
 
@@ -90,11 +93,15 @@
           return;
         }
 
+        // La API omite los importes en la vista en curso (meseros y atención).
+        const mostrarImportes = lineas.every(
+          linea => linea.precioUnitario != null && linea.subtotal != null
+        );
         let total = 0;
 
         for (const linea of lineas) {
           // Estos importes pertenecen al pedido guardado en PostgreSQL.
-          const subtotal = Number(linea.subtotal);
+          const subtotal = mostrarImportes ? Number(linea.subtotal) : 0;
           total += subtotal;
 
           // Relacionar la línea del pedido con el plato del catálogo por su código.
@@ -118,17 +125,26 @@
           }
 
           const texto = agregarTexto(resumen, "div", "", "t");
-          agregarTexto(texto, "b", `${linea.cantidad} × ${linea.nombre}`);
-          agregarTexto(texto, "small", `${soles(Number(linea.precioUnitario))} c/u`);
-          agregarTexto(resumen, "span", soles(subtotal), "sub");
+
+          agregarTexto(
+            texto,
+            "strong",
+            `${linea.cantidad} × ${linea.nombre ?? plato?.nombre ?? linea.platoId}`
+          );
+
+          if (mostrarImportes) {
+            agregarTexto(texto, "small", ` · ${soles(Number(linea.precioUnitario))} c/u`);
+            agregarTexto(resumen, "span", soles(subtotal), "sub");
+          }
 
           const contenido = agregarTexto(tarjeta, "div", "", "cont");
           agregarTexto(contenido, "p",
             plato?.descripcion || "Descripción no disponible.");
         }
-
-        const sumas = agregarTexto(panel, "div", "", "sumas");
-        agregarTexto(sumas, "div", `Total ${soles(total)}`, "tot");
+        if (mostrarImportes) {
+          const sumas = agregarTexto(panel, "div", "", "sumas");
+          agregarTexto(sumas, "div", `Total ${soles(total)}`, "tot");
+        }
 
         // Mostrar la acción cuando el pedido está pendiente y tiene líneas.
         if (pedido.estado === 0) {
@@ -154,8 +170,10 @@
           });
         }
 
+        const rol = (sessionStorage.getItem("rol") || "").toUpperCase();
+        const puedeCobrar = rol === "GERENTE" || rol === "CAJERO";
         // Ofrecer el cobro cuando el pedido ya está en preparación.
-        if (pedido.estado === 1) {
+        if (pedido.estado === 1 && mostrarImportes && puedeCobrar) {
           const acciones = agregarTexto(panel, "div", "", "acciones");
           const etiqueta = agregarTexto(acciones, "label", "Método de pago ");
           const selector = agregarTexto(etiqueta, "select", "");
@@ -251,8 +269,9 @@
 
         for (const pedido of pedidos) {
           const estado = estados[pedido.estado] ?? "Estado desconocido";
+          const cliente = pedido.idCliente != null ? ` · Cliente ${pedido.idCliente}` : "";
           const boton = agregarTexto(lista, "button",
-            `${pedido.id} · Cliente ${pedido.idCliente} · ${estado} · ${mostrarFecha(pedido.fecha)}`,
+            `${pedido.id}${cliente} · ${estado} · ${mostrarFecha(pedido.fecha)}`,
             "ped");
           boton.type = "button";
           boton.addEventListener("click", () => mostrarDetalle(pedido, boton));
@@ -277,3 +296,18 @@
     // Activar el botón después de cargar api.js y el contenido de la página.
     conectarBotonCerrarSesion();
   </script>
+  <script>
+    if (new URLSearchParams(location.search).get('desde') === 'gerencia') {
+      document.getElementById('volver-gerencia').hidden = false;
+
+      document.querySelectorAll('nav a[href="index.html"], nav a[href="pedidos.html"]')
+        .forEach(enlace => {
+          const destino = new URL(enlace.href);
+          destino.searchParams.set('desde', 'gerencia');
+          enlace.href = destino.href;
+        });
+    }
+  </script>
+</body>
+
+</html>

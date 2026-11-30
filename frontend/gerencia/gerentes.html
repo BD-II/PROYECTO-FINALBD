@@ -1,28 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pollería · Panel de gerentes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="gerentes.css">
 </head>
+
 <body>
 
   <header class="topbar">
-    <a class="brand" href="gerentes.html">pollería.</a>
+    <a class="brand" href="gerentes.html">
+      <img class="brand-logo" src="../img/PolleriaPLogo.jpg" alt="" width="72" height="72">
+      <span>Pollería Paredes</span>
+    </a>
+
     <div class="topbar-right">
-      <nav class="nav">
-        <a class="active" href="gerentes.html">Equipo</a>
-        <a href="#">Pedidos</a>
+      <nav class="nav" aria-label="Navegación de gerencia">
+        <a class="active" href="gerentes.html" aria-current="page">Equipo</a>
+        <a href="../pedidos.html?desde=gerencia">Pedidos</a>
       </nav>
-      <label class="manager-switch">
-        <span class="sr-only">Gerente en sesión</span>
+
+      <div class="manager-switch" aria-label="Gerente en sesión">
         <span class="avatar avatar-sm" id="managerAvatar" aria-hidden="true">·</span>
-        <select id="managerSelect" aria-label="Cambiar gerente"></select>
-      </label>
+        <span id="managerName"></span>
+      </div>
+
+      <button type="button" class="gerencia-salir" id="logoutBtn">Cerrar sesión</button>
     </div>
   </header>
 
@@ -87,4 +97,5 @@
   <script src="api.js"></script>
   <script src="gerentes.js"></script>
 </body>
+
 </html>

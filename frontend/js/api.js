@@ -84,7 +84,10 @@ async function obtenerPedidos() {
 }
 // Consultar una ruta de pedidos y convertir su respuesta JSON.
 async function consultarPedidosEnAPI(ruta) {
-  const respuesta = await fetch(`${API_URL}${ruta}`);
+  const respuesta = await fetch(`${API_URL}${ruta}`, {
+    credentials: "include",
+  });
+
   const datos = await respuesta.json();
 
   if (!respuesta.ok) {
@@ -161,8 +164,9 @@ async function buscarClientesEnAPI(texto) {
 async function registrarClienteEnAPI(cliente) {
   const respuesta = await fetch(`${API_URL}/clientes`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(cliente)
+    body: JSON.stringify(cliente),
   });
 
   const datos = await respuesta.json();

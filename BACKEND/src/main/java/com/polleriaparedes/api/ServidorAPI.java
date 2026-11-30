@@ -307,11 +307,13 @@ public class ServidorAPI {
             servidor.createContext("/api/empleados",
                     intercambio -> consultarEmpleado(intercambio, datosEmpleadoDAO));
 
+            servidor.createContext("/api/gerencia/empleados",
+                    intercambio -> listarEquipoGerencia(intercambio, datosEmpleadoDAO));
             // Asociar la ruta /api/login con el método que verifica las credenciales.
             servidor.createContext("/api/login", ServidorAPI::iniciarSesion);
 
             // Asociar la ruta de cierre de sesión con su método.
-            servidor.createContext("/api/logout", ServidorAPI::cerrarSesion);            
+            servidor.createContext("/api/logout", ServidorAPI::cerrarSesion);
             // Iniciar el servidor para recibir solicitudes HTTP.
             servidor.start();
 
@@ -348,6 +350,108 @@ public class ServidorAPI {
             if (conexion != null) {
                 conexion.cerrarConexion();
             }
+        }
+    }
+
+    private static void listarEquipoGerencia(
+            HttpExchange intercambio, DatosEmpleadoDAO datosEmpleadoDAO
+    ) throws IOException {
+        var encabezados = intercambio.getResponseHeaders();
+        encabezados.set("Access-Control-Allow-Origin", "http://127.0.0.1:5501");
+        encabezados.set("Access-Control-Allow-Credentials", "true");
+        encabezados.set("Access-Control-Allow-Methods", "GET, OPTIONS");
+        encabezados.set("Content-Type", "application/json; charset=UTF-8");
+        encabezados.set("Cache-Control", "no-store");
+
+        if (!"/api/gerencia/empleados".equals(intercambio.getRequestURI().getPath())) {
+            responder(intercambio, 404, "{\"error\":\"Ruta no encontrada.\"}");
+            return;
+        }
+
+        String metodo = intercambio.getRequestMethod();
+        if ("OPTIONS".equals(metodo)) {
+            intercambio.sendResponseHeaders(204, -1);
+            intercambio.close();
+            return;
+        }
+
+        if (!"GET".equals(metodo)) {
+            encabezados.set("Allow", "GET, OPTIONS");
+            responder(intercambio, 405, "{\"error\":\"Método no permitido.\"}");
+            return;
+        }
+
+        SesionEmpleado sesion = obtenerSesionEmpleado(intercambio);
+        if (sesion == null) {
+            responder(intercambio, 401, "{\"error\":\"Inicia sesión para continuar.\"}");
+            return;
+        }
+
+        String sqlGerente = """
+            SELECT e.nombre_empleado, e.apellido_empleado
+            FROM public.cuenta c
+            JOIN public.rol r ON r.id_rol = c.id_rol
+            JOIN public.empleado e ON e.id_empleado = c.id_empleado
+            WHERE c.id_empleado = ?
+              AND c.estado = TRUE
+              AND r.estado = TRUE
+              AND UPPER(TRIM(r.nombre_rol)) = 'GERENTE'
+            """;
+
+        String sqlEquipo = """
+            SELECT id_empleado, nombre_empleado, apellido_empleado,
+                   cargo, telefono_empleado
+            FROM public.empleado
+            ORDER BY id_empleado
+            """;
+
+        Document gerente;
+        var empleados = new java.util.ArrayList<Document>();
+
+        try {
+            // Los permisos y el nombre de la sesión se consultan en seguridad.
+            try (var conexion = ConexionPostgreSQLSeguridad.conectar(); var consulta = conexion.prepareStatement(sqlGerente)) {
+                consulta.setString(1, sesion.idEmpleado());
+
+                try (var fila = consulta.executeQuery()) {
+                    if (!fila.next()) {
+                        responder(intercambio, 403, "{\"error\":\"Acceso reservado a gerencia.\"}");
+                        return;
+                    }
+
+                    gerente = new Document("id_empleado", sesion.idEmpleado())
+                            .append("nombre_empleado", fila.getString("nombre_empleado"))
+                            .append("apellido_empleado", fila.getString("apellido_empleado"));
+                }
+            }
+
+            // El cargo que se muestra en la tarjeta viene de la base operativa.
+            try (var conexion = ConexionPostgreSQL.conectar(); var consulta = conexion.prepareStatement(sqlEquipo); var filas = consulta.executeQuery()) {
+                while (filas.next()) {
+                    empleados.add(new Document("id_empleado", filas.getString("id_empleado"))
+                            .append("nombre_empleado", filas.getString("nombre_empleado"))
+                            .append("apellido_empleado", filas.getString("apellido_empleado"))
+                            .append("cargo", filas.getString("cargo"))
+                            .append("telefono_empleado", filas.getString("telefono_empleado")));
+                }
+            }
+
+            // Completamos cada ficha con el perfil de MongoDB, si existe.
+            for (Document empleado : empleados) {
+                Document perfil = datosEmpleadoDAO.buscarPerfil(empleado.getString("id_empleado"));
+                if (perfil != null) {
+                    empleado.append("foto_url", perfil.getString("foto_url"))
+                            .append("biografia", perfil.getString("biografia"))
+                            .append("descripcion", perfil.getString("descripcion"));
+                }
+            }
+
+            responder(intercambio, 200, new Document("gerente", gerente)
+                    .append("empleados", empleados)
+                    .toJson());
+        } catch (SQLException | com.mongodb.MongoException e) {
+            System.err.println("Error al cargar el equipo de gerencia: " + e.getMessage());
+            responder(intercambio, 500, "{\"error\":\"No se pudo cargar el equipo.\"}");
         }
     }
 
@@ -709,6 +813,15 @@ public class ServidorAPI {
     private static void listarPedidos(
             HttpExchange intercambio, PedidoPostgresDAO pedidoDAO
     ) throws IOException {
+        String rol = autorizarPedido(intercambio, AccionPedido.CONSULTAR);
+        if (rol == null) {
+            return;
+        }
+        
+        System.out.println("GET " + intercambio.getRequestURI().getPath() + " | Rol: " + rol);
+        
+        boolean vistaEnCurso = usaVistaEnCurso(rol);
+        
         List<Map<String, Object>> pedidos;
 
         try {
@@ -723,14 +836,22 @@ public class ServidorAPI {
 
         // Adaptar los nombres de PostgreSQL al formato que leerá la página.
         List<Document> lista = pedidos.stream()
-                .map(pedido -> new Document("id", pedido.get("id_pedido"))
-                .append("idCliente", pedido.get("id_cliente"))
-                .append("idEmpleado", pedido.get("id_empleado"))
-                .append("tipo", pedido.get("tipo_pedido"))
-                .append("estado", pedido.get("estado"))
-                .append("legado", pedido.get("legado"))
-                .append("fecha", ((java.sql.Timestamp) pedido.get("fecha"))
-                        .toLocalDateTime().toString()))
+                .filter(pedido -> !vistaEnCurso || pedidoEnCurso(pedido))
+                .map(pedido -> {
+                    Document cabecera = new Document("id", pedido.get("id_pedido"))
+                            .append("tipo", pedido.get("tipo_pedido"))
+                            .append("estado", pedido.get("estado"))
+                            .append("fecha", ((java.sql.Timestamp) pedido.get("fecha"))
+                                    .toLocalDateTime().toString());
+
+                    if (!vistaEnCurso) {
+                        cabecera.append("idCliente", pedido.get("id_cliente"))
+                                .append("idEmpleado", pedido.get("id_empleado"))
+                                .append("legado", pedido.get("legado"));
+                    }
+
+                    return cabecera;
+                })
                 .toList();
 
         // Serializar cada cabecera y reunirlas en un arreglo JSON.
@@ -741,14 +862,45 @@ public class ServidorAPI {
         responder(intercambio, 200, json);
     }
 
+    private static boolean usaVistaEnCurso(String rol) {
+        return "MESERO".equals(rol) || "ATENCION".equals(rol);
+    }
+
+    private static boolean pedidoEnCurso(Map<String, Object> pedido) {
+        return pedido.get("estado") instanceof Number estado
+                && (estado.intValue() == 0 || estado.intValue() == 1);
+    }
+
     private static void consultarDetallePedido(
             HttpExchange intercambio, PedidoPostgresDAO pedidoDAO, String idPedido
     ) throws IOException {
+        
+        String rol = autorizarPedido(intercambio, AccionPedido.CONSULTAR);
+        
+        if (rol == null) {
+            return;
+        }
+        
+        System.out.println("GET " + intercambio.getRequestURI().getPath() + " | Rol: " + rol);
+        
+        boolean vistaEnCurso = usaVistaEnCurso(rol);
+        
         List<Map<String, Object>> detalles;
 
         try {
             // Cada mapa representa una fila del detalle consultado en PostgreSQL.
             detalles = pedidoDAO.listarDetalles(idPedido);
+            if (vistaEnCurso) {
+                boolean visible = pedidoDAO.listarPedidos().stream()
+                        .anyMatch(pedido -> idPedido.equals(pedido.get("id_pedido"))
+                        && pedidoEnCurso(pedido));
+
+                if (!visible) {
+                    responder(intercambio, 404,
+                            new Document("error", "El pedido en curso no está disponible.").toJson());
+                    return;
+                }
+            }
         } catch (SQLException e) {
             System.err.println("Error al consultar el detalle: " + e.getMessage());
             responder(intercambio, 500,
@@ -759,12 +911,19 @@ public class ServidorAPI {
         // Convertir las filas a JSON. Los importes viajan como texto decimal,
         // por ejemplo "13.50", para conservar el valor devuelto por PostgreSQL.
         List<Document> lineas = detalles.stream()
-                .map(detalle -> new Document("idDetalle", detalle.get("id_detalle"))
-                .append("platoId", detalle.get("id_plato"))
-                .append("nombre", detalle.get("nombre_plato"))
-                .append("cantidad", detalle.get("cantidad"))
-                .append("precioUnitario", detalle.get("precio_unitario").toString())
-                .append("subtotal", detalle.get("subtotal").toString()))
+                .map(detalle -> {
+                    Document linea = new Document("platoId", detalle.get("id_plato"))
+                            .append("nombre", detalle.get("nombre_plato"))
+                            .append("cantidad", detalle.get("cantidad"));
+
+                    if (!vistaEnCurso) {
+                        linea.append("idDetalle", detalle.get("id_detalle"))
+                                .append("precioUnitario", detalle.get("precio_unitario").toString())
+                                .append("subtotal", detalle.get("subtotal").toString());
+                    }
+
+                    return linea;
+                })
                 .toList();
 
         responder(intercambio, 200,
@@ -888,6 +1047,8 @@ public class ServidorAPI {
         intercambio.getResponseHeaders().set(
                 "Access-Control-Allow-Origin", "http://127.0.0.1:5501");
         intercambio.getResponseHeaders().set(
+                "Access-Control-Allow-Credentials", "true");
+        intercambio.getResponseHeaders().set(
                 "Content-Type", "application/json; charset=UTF-8");
 
         // HttpServer atiende por prefijo. Comprobar la ruta exacta.
@@ -910,7 +1071,14 @@ public class ServidorAPI {
             intercambio.close();
             return;
         }
+        if ("POST".equals(metodo)) {
+            if (autorizarPedido(intercambio, AccionPedido.REGISTRAR) == null) {
+                return;
+            }
 
+            registrarCliente(intercambio, clienteDAO);
+            return;
+        }
         if ("POST".equals(metodo)) {
             registrarCliente(intercambio, clienteDAO);
             return;
@@ -1215,18 +1383,21 @@ public class ServidorAPI {
 
         String idEmpleado = codigo.strip();
         String sql = """
-        SELECT password_hash
-        FROM public.cuenta
-        WHERE id_empleado = ? AND estado = TRUE
+        SELECT c.password_hash, r.nombre_rol
+        FROM public.cuenta AS c
+        JOIN public.rol AS r ON r.id_rol = c.id_rol
+        WHERE c.id_empleado = ?
+          AND c.estado = TRUE
+          AND r.estado = TRUE
         """;
 
         // Consultar la cuenta en la base de datos independiente de seguridad.
         // La tabla cuenta utiliza password_hash y estado, según su estructura real.
         boolean coincide = false;
+        String rol = null;
         char[] contrasena = texto.toCharArray();
 
-        try (var conexion = ConexionPostgreSQLSeguridad.conectar();
-             var consulta = conexion.prepareStatement(sql)) {
+        try (var conexion = ConexionPostgreSQLSeguridad.conectar(); var consulta = conexion.prepareStatement(sql)) {
             consulta.setString(1, idEmpleado);
 
             try (var fila = consulta.executeQuery()) {
@@ -1234,6 +1405,10 @@ public class ServidorAPI {
                     String hash = fila.getString("password_hash");
                     var argon2 = Argon2Factory.create(Argon2Factory.Argon2Types.ARGON2id);
                     coincide = hash != null && argon2.verify(hash, contrasena);
+
+                    if (coincide) {
+                        rol = fila.getString("nombre_rol");
+                    }
                 }
             }
 
@@ -1276,7 +1451,7 @@ public class ServidorAPI {
         encabezados.set("Set-Cookie",
                 "polleria_sesion=" + token + "; Path=/api; Max-Age=1800; HttpOnly; SameSite=Strict");
 
-        responder(intercambio, 200, new Document("idEmpleado", idEmpleado).toJson());
+        responder(intercambio, 200, new Document("idEmpleado", idEmpleado).append("rol", rol).toJson());
     }
 
     private static String leerTokenSesion(HttpExchange intercambio) {
@@ -1409,5 +1584,66 @@ public class ServidorAPI {
             // Enviar los datos al navegador.
             salida.write(datos);
         }
+    }
+    
+    private enum AccionPedido {
+        CONSULTAR, REGISTRAR, PREPARAR, PAGAR, CANCELAR
+    }
+
+    private static String autorizarPedido(
+            HttpExchange intercambio, AccionPedido accion
+    ) throws IOException {
+        SesionEmpleado sesion = obtenerSesionEmpleado(intercambio);
+        if (sesion == null) {
+            responder(intercambio, 401, "{\"error\":\"Inicia sesión para continuar.\"}");
+            return null;
+        }
+
+        String sql = """
+            SELECT UPPER(TRIM(r.nombre_rol)) AS rol
+            FROM public.cuenta c
+            JOIN public.rol r ON r.id_rol = c.id_rol
+            WHERE c.id_empleado = ?
+              AND c.estado = TRUE
+              AND r.estado = TRUE
+            """;
+
+        String rol;
+        try (var conexion = ConexionPostgreSQLSeguridad.conectar(); var consulta = conexion.prepareStatement(sql)) {
+            consulta.setString(1, sesion.idEmpleado());
+
+            try (var fila = consulta.executeQuery()) {
+                rol = fila.next() ? fila.getString("rol") : "";
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al consultar permisos de pedidos: " + e.getMessage());
+            responder(intercambio, 500, "{\"error\":\"No se pudieron comprobar los permisos.\"}");
+            return null;
+        }
+
+        boolean permitido = "GERENTE".equals(rol) || switch (accion) {
+            case CONSULTAR ->
+                switch (rol) {
+                    case "ADMINISTRADOR", "CAJERO", "MESERO", "ATENCION" ->
+                        true;
+                    default ->
+                        false;
+                };
+            case REGISTRAR ->
+                "CAJERO".equals(rol) || "ATENCION".equals(rol);
+            case PREPARAR ->
+                "ATENCION".equals(rol);
+            case PAGAR ->
+                "CAJERO".equals(rol);
+            case CANCELAR ->
+                "ADMINISTRADOR".equals(rol);
+        };
+
+        if (!permitido) {
+            responder(intercambio, 403, "{\"error\":\"Tu rol no permite esta acción.\"}");
+            return null;
+        }
+
+        return rol;
     }
 }
